@@ -1,0 +1,24 @@
+# Automated Recurring Task Tracking & SLA Escalation System
+
+An end-to-end operational workflow built with **Google Sheets** and **Google Apps Script** to automate recurring task cycles (Daily, 7-day, 15-day, 30-day), enforce single-point employee updates, and trigger automated Manager and Leadership SLA escalations.
+
+## Business Problem
+Operational teams managing recurring tasks across multiple frequencies often rely on manual follow-ups, leading to missed deadlines, duplicate tracking sheets, and zero visibility into overdue work.
+
+## System Architecture (5-Tab Design)
+* **Task_Master:** Central configuration for recurring tasks, owners, frequencies, and escalation emails.
+* **Employee_Workspace:** Single-point operating interface where employees enter proof of work (Ticket ID or WhatsApp confirmation note) and check `Mark_Complete`.
+* **Completion_Log:** Tamper-proof audit trail capturing `Cycle_ID`, active Google user email, completion timestamp, proof, and On-Time status.
+* **Manager_Dashboard:** Live monitoring view with `Manager_Acknowledged` auto-timestamping and alert/escalation tracking flags.
+* **SLA_&_Test_Guide:** Documentation of SLA cutoffs and validation test cases.
+
+## Key Features
+* **Automated Cycle Rollover:** Checking `Mark_Complete` validates proof of work, logs the cycle, and automatically calculates and resets the next due date (+1, +7, +15, or +30 days).
+* **Two-Tier SLA Escalation:** Time-driven daily triggers send automated Manager Alerts at **4:00 PM IST** and Leadership Escalations at **6:00 PM IST** for unresolved items.
+* **Zero-Duplicate Protection:** Uses unique `Cycle_ID` keys (`TaskID-DueDate`) and timestamped alert flags so repeated script executions never generate duplicate logs or emails.
+* **Access Control Design:** Supports Google Sheets Protected Ranges to restrict `Task_Master`, `Completion_Log`, and `Manager_Dashboard` by role while capturing the real editor's email via `Session.getActiveUser()`.
+
+## Tech Stack
+* Google Sheets
+* Google Apps Script (JavaScript)
+* Time-Driven & Simple (`onEdit`, `onOpen`) Triggers
